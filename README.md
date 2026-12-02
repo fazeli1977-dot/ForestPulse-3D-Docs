@@ -3,9 +3,16 @@
 [![Live Observatory](https://img.shields.io/badge/LIVE%20OBSERVATORY-ACTIVE-00b894?style=for-the-badge&logo=satellite)](https://deca-5-116-248-223.ngrok-free.app)
 [![NASA Satellite Stream](https://img.shields.io/badge/NASA%20SATELLITE%20STREAM-NASA%20FIRMS%20VIIRS-d63031?style=for-the-badge&logo=nasa)](https://firms.modaps.eosdis.nasa.gov/)
 [![Boundary Precision](https://img.shields.io/badge/BOUNDARY%20PRECISION-ESA%20WORLDCOVER%2010M-0984e3?style=for-the-badge)](https://worldcover2021.esa.int/)
-[![Production Status](https://img.shields.io/badge/PRODUCTION-PASSING%2025%20TESTS-55efc4?style=for-the-badge&logo=pytest)](https://github.com/fazeli1977-dot/ForestPulse-3D-Docs)
+[![Project Status](https://img.shields.io/badge/status-research%20prototype-blue?style=for-the-badge)](https://github.com/fazeli1977-dot/ForestPulse-3D-Docs)
 
-**ForestPulse-3D** is an industrial-grade, cloud-native planetary monitoring telemetry platform engineered for real-time ecological stress tracking, active thermal anomaly detection, and predictive wildfire early warning. 
+**ForestPulse-3D** is a research prototype exploring ecological telemetry, thermal anomaly data, and wildfire risk indicators.
+
+**Limitations:** The descriptions below describe intended functionality and
+design, not independently verified operational performance. The risk indicators
+and proposed alert zones are not validated wildfire forecasts and must not be
+used as an operational warning or for emergency decisions. Data freshness
+depends on upstream sources; availability of the temporary demo link and
+individual capabilities should be checked independently.
 
 Originally calibrated across the **UNESCO World Heritage Hyrcanian Mixed Forests (Iran-Azerbaijan eco-corridor)**, the engine is built on an extensible micro-tessellation paradigm designed to scale globally to boreal, temperate, and tropical forest reserves worldwide.
 
@@ -39,14 +46,16 @@ Experience the real-time interactive observatory directly in your browser:
 
 <p align="center">
   <img src="dashboard_review.png" alt="Platform Command & Validation View" width="100%" />
-  <br><em>Figure 4: Global telemetry operations control console showing sub-kilometer canopy validation.</em>
+  <br><em>Figure 4: Dashboard control console and canopy view.</em>
 </p>
 
 ---
 
 ## ☀️ Executive Architectural Overview
 
-ForestPulse-3D integrates near-real-time satellite active fire products with local synoptic climatology, sub-kilometer topographic elevation models, and verified vegetative boundary masks to compute continuous thermodynamic burn potentials.
+The design combines satellite active fire products with weather, topography, and
+vegetation boundary data to explore thermodynamic burn-potential indicators.
+Data coverage, accuracy, and processing assumptions require independent review.
 
 ```text
 +-------------------------------------------------------------+
@@ -79,7 +88,7 @@ ForestPulse-3D integrates near-real-time satellite active fire products with loc
 
 * **Dual-Band Active Thermal Detection (NASA VIIRS NOAA-20 / NOAA-21):**
   * Direct near-real-time ingestion of active thermal anomalies with sub-pixel Fire Radiative Power (FRP) metrics.
-  * **Topological Land-Cover Validation:** Raw thermal returns are filtered through high-resolution canopy masks (ESA WorldCover Class 10), eliminating false positives from adjacent arid soils or industrial emissions.
+  * **Land-Cover Filtering:** Thermal detections are filtered through canopy masks (ESA WorldCover Class 10); filtering does not guarantee removal of false positives.
 
 * **Synoptic Micro-Climate & Foehn Wind Vectoring:**
   * **Thermodynamic Wind Vectoring:** Real-time detection of high-risk katabatic and Foehn wind phenomena traversing mountain passes into heavily forested valleys.
@@ -88,7 +97,7 @@ ForestPulse-3D integrates near-real-time satellite active fire products with loc
 * **Forest Health Index (FHI) & Eco-Stress Modeling:**
   * **Multi-Dimensional Stress Modeling:** Integrates localized canopy drought indices, slope exposure, ambient temperature, and vegetative moisture stress into a standardized risk matrix:
     $$\text{FHI} = \Phi(S_{\text{thermal}}, V_{\text{canopy}}, \Delta T_{\text{foehn}})$$
-  * **Predictive Alert Zones:** Renders real-time early warning perimeters before visual ignition reaches catastrophic thresholds.
+  * **Indicative Alert Zones:** Explores map-based risk zones; predictive performance and warning lead times have not been independently established here.
 
 * **Pan-Global Multi-Zone Architecture:**
   * While currently calibrated across 15 mission-critical Hyrcanian forest sectors (from Golestan National Park to the Arasbaran ecotone), the coordinate abstraction model allows immediate expansion to:
@@ -113,12 +122,13 @@ The platform continuously surveys 15 sensitive biodiversity reserves:
 
 ## 💻 Tech Stack & Performance Engineering
 
-ForestPulse-3D is architected for millisecond response times on both workstation displays and low-bandwidth mobile devices:
+The system is designed for workstation and mobile displays; response times and
+availability depend on the deployment and upstream services:
 
 * **Core Analytical Backend:** Asynchronous Python (FastAPI, Pydantic, HTTPX client pooling).
 * **Spatial & GIS Processing:** GeoJSON spatial indexation, Shapely vector math, boundary hull generation.
 * **Visualization Layer:** Responsive WebGL-accelerated Leaflet engine, localized Persian & English i18n support, dynamic telemetry cards.
-* **Reliability:** Built-in resilient caching proxies for upstream satellite APIs, ensuring 100% uptime even during satellite feed renegotiation.
+* **Reliability:** Caching proxies are intended to reduce dependence on upstream satellite APIs; they do not guarantee uptime.
 
 ---
 
@@ -126,7 +136,7 @@ ForestPulse-3D is architected for millisecond response times on both workstation
 
 This repository represents the **official documentation, system architecture, and public interface registry** for ForestPulse-3D. 
 
-The core algorithmic pipelines, machine learning feature weights, and proprietary boundary generation scripts are maintained within private operational repositories to prevent unauthorized commercial exploitation and safeguard vital ecological telemetry infrastructure.
+The separate [ForestPulse-3D source repository](https://github.com/fazeli1977-dot/ForestPulse-3D) is currently public. This documentation repository does not establish that all described data, models, or deployment services are available or independently validated.
 
 For enterprise API access, commercial integration, or academic research collaboration, please contact the maintainer.
 
